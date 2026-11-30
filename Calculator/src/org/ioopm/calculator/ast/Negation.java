@@ -47,4 +47,10 @@ public class Negation extends Unary
       return new Negation(expr);
     }
   }
+
+  public String toString()
+  {
+    return this.getName() + this.getExpr();
+  }
+
 }

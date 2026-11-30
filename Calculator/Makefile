@@ -1,12 +1,15 @@
+JUNIT = junit-platform-console-standalone-1.13.4.jar
+classes = classes
+
 all:
 	javac -d classes -sourcepath src src/org/ioopm/calculator/Calculator.java
 	
 run:
 	java -cp classes org.ioopm.calculator.Calculator
 
-test:
-	javac -cp "junit-platform-console-standalone-1.13.4.jar:classes" -d classes tests/MyTests.java
-	java -jar junit-platform-console-standalone-1.13.4.jar execute --class-path classes --select-class MyTests
+test-%:
+	javac -cp "$(JUNIT):classes" -d classes tests/$*.java
+	java -jar $(JUNIT) execute --class-path classes --select-class $*
 
 other_test:
 	javac -d src -sourcepath src src/Test.java
