@@ -1,6 +1,7 @@
 package org.ioopm.calculator;
 
 import java.io.IOException;
+import java.util.Scanner;
 
 import org.ioopm.calculator.ast.Environment;
 import org.ioopm.calculator.ast.IllegalAssignmentException;
@@ -16,6 +17,8 @@ import org.ioopm.calculator.parser.SyntaxErrorException;
 public class Calculator {
   public static void main(String[] args) throws IOException {
 
+    Scanner scanner = new Scanner(System.in);
+
     // skapa tom enviroment och parser
     final CalculatorParser parser = new CalculatorParser();
     final Environment store = new Environment();
@@ -26,9 +29,9 @@ public class Calculator {
 
     while (true) {
       // läser från stdin
-      System.out.print("Please enter an Expresison: ");
-      String input = System.console().readLine();
-      
+      System.out.print("Please enter an expression: ");
+      String input = scanner.nextLine();
+
       // skicka till parser och hantera varje case
       SymbolicExpression result;
       try {
@@ -43,16 +46,23 @@ public class Calculator {
 
       if (result.isCommand()) {
         if (result == Quit.instance()) {
+          System.out.println();
           System.out.println("Goodbye!");
+
           System.out.println("Expressions entered: " + expressionsEntered);
           System.out.println("Successfully evaluated: " + successfullyEvaluated);
           System.out.println("Fully evaluated: " + fullyEvaluated);
+
           break;
         } else if (result == Clear.instance()) {
           store.clear();
+          System.out.println("");
+
         } else if (result == Vars.instance()) {
           String list = store.toString();
-          System.out.println("(" + list + ")");
+          System.out.println("> Result: (" + list + ")");
+          System.out.println("");
+          
         }
       } else {
 
@@ -67,7 +77,8 @@ public class Calculator {
             fullyEvaluated++;
           }
 
-          System.out.println("(" + ans + ")");
+          System.out.println("> Result: " + ans);
+          System.out.println();
           successfullyEvaluated++;
 
         } catch (SyntaxErrorException e) {
@@ -91,5 +102,7 @@ public class Calculator {
         }
       }
     }
+
+    scanner.close();
   }
 }

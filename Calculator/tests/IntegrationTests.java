@@ -78,7 +78,9 @@ public class IntegrationTests {
   void testAssignmentCannotRedefineNamedConstant() {
     Environment vars = new Environment();
 
-    Assignment assignment = new Assignment(new Constant(10.0), new NamedConstant("pi", Math.PI));
+    Assignment assignment = new Assignment(
+        new Constant(10.0), 
+        new NamedConstant("pi", Math.PI));
 
     assertThrows(IllegalAssignmentException.class, () -> {
       assignment.eval(vars);

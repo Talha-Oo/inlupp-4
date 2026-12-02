@@ -1,0 +1,8 @@
+100 = x
+50 = y
+x + y
+Vars
+Clear
+Vars
+x + y
+Quit

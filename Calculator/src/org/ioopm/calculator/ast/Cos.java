@@ -17,7 +17,7 @@ public class Cos extends Unary {
   */
   public String getName()
   {
-    return "cos";
+    return "Cos";
   }
 
   /**

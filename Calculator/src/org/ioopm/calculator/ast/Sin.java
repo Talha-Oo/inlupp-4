@@ -17,7 +17,7 @@ public class Sin extends Unary  {
   */
   public String getName()
   {
-    return "sin";
+    return "Sin";
   }
 
   /**

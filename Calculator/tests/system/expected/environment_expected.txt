@@ -1,0 +1,18 @@
+Please enter an expression: > Result: 100.0
+
+Please enter an expression: > Result: 50.0
+
+Please enter an expression: > Result: 150.0
+
+Please enter an expression: > Result: ({ans=150.0, x=100.0, y=50.0})
+
+Please enter an expression: 
+Please enter an expression: > Result: ({})
+
+Please enter an expression: > Result: x + y
+
+Please enter an expression: 
+Goodbye!
+Expressions entered: 4
+Successfully evaluated: 4
+Fully evaluated: 3

@@ -5,44 +5,44 @@ import org.junit.jupiter.api.*;
 
 public class SinTests {
 
-    @Test
-    void testSin() {
-        Sin sin = new Sin(new Constant(5.0));
+  @Test
+  void testSin() {
+    Sin sin = new Sin(new Constant(5.0));
 
-        assertFalse(sin.isConstant());
-        assertFalse(sin.isCommand());
-        assertEquals(3, sin.getPriority());
-        assertEquals("sin", sin.getName());
+    assertFalse(sin.isConstant());
+    assertFalse(sin.isCommand());
+    assertEquals(3, sin.getPriority());
+    assertEquals("Sin", sin.getName());
 
-        assertThrows(RuntimeException.class, () -> {
-            sin.getValue();
-        });
+    assertThrows(RuntimeException.class, () -> {
+      sin.getValue();
+    });
 
-        assertEquals(new Constant(5.0), sin.getExpr());
-    }
+    assertEquals(new Constant(5.0), sin.getExpr());
+  }
 
-    @Test
-    void testSinToString() {
-        Sin sin = new Sin(new Constant(0.0));
+  @Test
+  void testSinToString() {
+    Sin sin = new Sin(new Constant(0.0));
 
-        assertEquals("sin(0.0)", sin.toString());
-    }
+    assertEquals("Sin(0.0)", sin.toString());
+  }
 
-    @Test
-    void testSinEquals() {
-        assertEquals(
-                new Sin(new Constant(0.0)),
-                new Sin(new Constant(0.0)));
+  @Test
+  void testSinEquals() {
+    assertEquals(
+        new Sin(new Constant(0.0)),
+        new Sin(new Constant(0.0)));
 
-        assertNotEquals(
-                new Sin(new Constant(0.0)),
-                new Sin(new Constant(1.0)));
-    }
+    assertNotEquals(
+        new Sin(new Constant(0.0)),
+        new Sin(new Constant(1.0)));
+  }
 
-    @Test
-    void testSinEval() {
-        Sin sin = new Sin(new Constant(0.0));
+  @Test
+  void testSinEval() {
+    Sin sin = new Sin(new Constant(0.0));
 
-        assertEquals(new Constant(0.0), sin.eval(new Environment()));
-    }
+    assertEquals(new Constant(0.0), sin.eval(new Environment()));
+  }
 }
