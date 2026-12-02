@@ -24,4 +24,36 @@ public class AssignmentTests {
       assignment.getValue();
     });
   }
+
+  @Test
+  void testAssignmentToString() {
+    Assignment assignment = new Assignment(
+        new Constant(42.0),
+        new Variable("x"));
+
+    assertEquals("42.0 = x", assignment.toString());
+  }
+
+  @Test
+  void testAssignmentEquals() {
+    assertEquals(
+        new Assignment(new Constant(42.0), new Variable("x")),
+        new Assignment(new Constant(42.0), new Variable("x")));
+
+    assertNotEquals(
+        new Assignment(new Constant(42.0), new Variable("x")),
+        new Assignment(new Constant(10.0), new Variable("x")));
+  }
+
+  @Test
+  void testAssignmentEval() {
+    Environment vars = new Environment();
+
+    Assignment assignment = new Assignment(
+        new Constant(42.0),
+        new Variable("x"));
+
+    assertEquals(new Constant(42.0), assignment.eval(vars));
+    assertEquals(new Constant(42.0), vars.get(new Variable("x")));
+  }
 }

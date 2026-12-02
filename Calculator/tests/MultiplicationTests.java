@@ -23,4 +23,37 @@ public class MultiplicationTests {
     assertEquals(new Constant(2.0), multiplication.getLhs());
     assertEquals(new Constant(3.0), multiplication.getRhs());
   }
+
+  @Test
+  void testMultiplicationToString() {
+    Multiplication multiplication = new Multiplication(
+        new Constant(2.0),
+        new Constant(3.0));
+
+    assertEquals("2.0 * 3.0", multiplication.toString());
+  }
+
+  @Test
+  void testMultiplicationEquals() {
+
+    Multiplication multiplication = new Multiplication(new Constant(2.0), new Constant(3.0));
+
+    assertEquals(new Multiplication(new Constant(2.0), new Constant(3.0)), multiplication);
+
+    assertNotEquals(multiplication, new Multiplication(new Constant(2.0), new Constant(4.0)));
+
+    assertNotEquals(multiplication, null);
+    assertNotEquals(multiplication, new Division(
+        new Constant(2.0),
+        new Constant(3.0)));
+  }
+
+  @Test
+  void testMultiplicationEval() {
+    Multiplication multiplication = new Multiplication(
+        new Constant(2.0),
+        new Constant(3.0));
+
+    assertEquals(new Constant(6.0), multiplication.eval(new Environment()));
+  }
 }

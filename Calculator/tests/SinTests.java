@@ -20,4 +20,29 @@ public class SinTests {
 
         assertEquals(new Constant(5.0), sin.getExpr());
     }
+
+    @Test
+    void testSinToString() {
+        Sin sin = new Sin(new Constant(0.0));
+
+        assertEquals("sin(0.0)", sin.toString());
+    }
+
+    @Test
+    void testSinEquals() {
+        assertEquals(
+                new Sin(new Constant(0.0)),
+                new Sin(new Constant(0.0)));
+
+        assertNotEquals(
+                new Sin(new Constant(0.0)),
+                new Sin(new Constant(1.0)));
+    }
+
+    @Test
+    void testSinEval() {
+        Sin sin = new Sin(new Constant(0.0));
+
+        assertEquals(new Constant(0.0), sin.eval(new Environment()));
+    }
 }
