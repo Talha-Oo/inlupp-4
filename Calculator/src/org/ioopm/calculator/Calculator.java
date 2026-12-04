@@ -2,15 +2,14 @@ package org.ioopm.calculator;
 
 import java.io.IOException;
 import java.util.Scanner;
-
+import org.ioopm.calculator.ast.Clear;
 import org.ioopm.calculator.ast.Environment;
 import org.ioopm.calculator.ast.EvaluationVisitor;
 import org.ioopm.calculator.ast.IllegalAssignmentException;
 import org.ioopm.calculator.ast.Quit;
-import org.ioopm.calculator.ast.Vars;
-import org.ioopm.calculator.ast.Clear;
-import org.ioopm.calculator.ast.Variable;
 import org.ioopm.calculator.ast.SymbolicExpression;
+import org.ioopm.calculator.ast.Variable;
+import org.ioopm.calculator.ast.Vars;
 import org.ioopm.calculator.parser.CalculatorParser;
 import org.ioopm.calculator.parser.IllegalExpressionException;
 import org.ioopm.calculator.parser.SyntaxErrorException;
@@ -61,10 +60,8 @@ public class Calculator {
           System.out.println("");
 
         } else if (result == Vars.instance()) {
-          String list = store.toString();
-          System.out.println("> Result: (" + list + ")");
+          System.out.println(store);
           System.out.println("");
-          
         }
       } else {
 

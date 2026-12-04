@@ -1,5 +1,5 @@
 package org.ioopm.calculator.ast;
-public class Variable extends Atom 
+public class Variable extends Atom implements Comparable<Variable>
 {
   private String identifier;
 
@@ -88,4 +88,10 @@ public class Variable extends Atom
   public SymbolicExpression accept(Visitor v) {
     return v.visitVariable(this);
   }
+
+  @Override 
+  public int compareTo(Variable v){
+    return this.identifier.compareTo(v.identifier);
+  }
+  
 }
