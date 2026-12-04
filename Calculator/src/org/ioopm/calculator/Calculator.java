@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.util.Scanner;
 
 import org.ioopm.calculator.ast.Environment;
+import org.ioopm.calculator.ast.EvaluationVisitor;
 import org.ioopm.calculator.ast.IllegalAssignmentException;
 import org.ioopm.calculator.ast.Quit;
 import org.ioopm.calculator.ast.Vars;
@@ -21,6 +22,7 @@ public class Calculator {
 
     // skapa tom enviroment och parser
     final CalculatorParser parser = new CalculatorParser();
+    final EvaluationVisitor evalVisitor = new EvaluationVisitor();
     final Environment store = new Environment();
 
     int expressionsEntered = 0;
@@ -69,7 +71,7 @@ public class Calculator {
         expressionsEntered++;
         Environment backup = new Environment(store);
         try {
-          SymbolicExpression ans = result.eval(store);
+          SymbolicExpression ans = evalVisitor.evaluate(result, store);
           Variable v = new Variable("ans");
 
           store.put(v, ans);
