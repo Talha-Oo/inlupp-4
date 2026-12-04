@@ -1,6 +1,5 @@
 JUNIT = junit-platform-console-standalone-1.13.4.jar
-classes = classes
-FILE_NAME = environment
+FILE_NAME = basic
 INPUT_FILE = $(FILE_NAME).txt
 EXPECTED_FILE = $(FILE_NAME)_expected.txt
 

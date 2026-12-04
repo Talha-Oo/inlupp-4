@@ -4,6 +4,14 @@ import org.ioopm.calculator.ast.*;
 import org.junit.jupiter.api.*;
 
 public class DivisionTests {
+  static Environment vars;
+  static EvaluationVisitor evaluationVisitor;
+
+  @BeforeEach
+  void setUp() {
+    vars = new Environment();
+    evaluationVisitor = new EvaluationVisitor();
+  }
 
   @Test
   void testDivision() {
@@ -48,6 +56,6 @@ public class DivisionTests {
         new Constant(6.0),
         new Constant(2.0));
 
-    assertEquals(new Constant(3.0), division.eval(new Environment()));
+    assertEquals(new Constant(3.0), evaluationVisitor.evaluate(division, vars));
   }
 }

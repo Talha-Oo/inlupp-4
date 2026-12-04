@@ -6,7 +6,9 @@ import org.ioopm.calculator.ast.Clear;
 import org.ioopm.calculator.ast.Environment;
 import org.ioopm.calculator.ast.EvaluationVisitor;
 import org.ioopm.calculator.ast.IllegalAssignmentException;
+import org.ioopm.calculator.ast.NamedConstantChecker;
 import org.ioopm.calculator.ast.Quit;
+import org.ioopm.calculator.ast.ReassignmentChecker;
 import org.ioopm.calculator.ast.SymbolicExpression;
 import org.ioopm.calculator.ast.Variable;
 import org.ioopm.calculator.ast.Vars;
@@ -21,8 +23,11 @@ public class Calculator {
 
     // skapa tom enviroment och parser
     final CalculatorParser parser = new CalculatorParser();
-    final EvaluationVisitor evalVisitor = new EvaluationVisitor();
     final Environment store = new Environment();
+
+    final EvaluationVisitor evaluationVisitor = new EvaluationVisitor();
+    final NamedConstantChecker namedConstantChecker = new NamedConstantChecker();
+    final ReassignmentChecker reassignmentChecker = new ReassignmentChecker();
 
     int expressionsEntered = 0;
     int successfullyEvaluated = 0;
@@ -68,7 +73,11 @@ public class Calculator {
         expressionsEntered++;
         Environment backup = new Environment(store);
         try {
-          SymbolicExpression ans = evalVisitor.evaluate(result, store);
+          if (!namedConstantChecker.check(result) || !reassignmentChecker.check(result)) {
+            continue;
+          }
+
+          SymbolicExpression ans = evaluationVisitor.evaluate(result, store);
           Variable v = new Variable("ans");
 
           store.put(v, ans);

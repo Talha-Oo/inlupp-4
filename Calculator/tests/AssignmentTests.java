@@ -4,6 +4,16 @@ import org.ioopm.calculator.ast.*;
 import org.junit.jupiter.api.*;
 
 public class AssignmentTests {
+  static Environment vars = null;
+  static EvaluationVisitor evaluationVisitor = null;
+
+  @BeforeEach
+  void setUp()
+  {
+    vars = new Environment();
+    evaluationVisitor = new EvaluationVisitor();
+  }
+
   @Test
   void testAssignment() {
     Variable variable = new Variable("x");
@@ -47,13 +57,11 @@ public class AssignmentTests {
 
   @Test
   void testAssignmentEval() {
-    Environment vars = new Environment();
-
     Assignment assignment = new Assignment(
         new Constant(42.0),
         new Variable("x"));
 
-    assertEquals(new Constant(42.0), assignment.eval(vars));
+    assertEquals(new Constant(42.0), evaluationVisitor.evaluate(assignment, vars));
     assertEquals(new Constant(42.0), vars.get(new Variable("x")));
   }
 }

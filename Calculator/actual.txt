@@ -1,0 +1,9 @@
+Please enter an expression: > Result: 5.0
+
+Please enter an expression: > Result: 20.0
+
+Please enter an expression: 
+Goodbye!
+Expressions entered: 2
+Successfully evaluated: 2
+Fully evaluated: 2

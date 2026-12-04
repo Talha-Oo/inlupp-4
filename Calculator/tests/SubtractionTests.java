@@ -4,7 +4,15 @@ import org.ioopm.calculator.ast.*;
 import org.junit.jupiter.api.*;
 
 public class SubtractionTests {
+  static Environment vars;
+  static EvaluationVisitor evaluationVisitor;
 
+  @BeforeEach
+  void setUp() {
+    vars = new Environment();
+    evaluationVisitor = new EvaluationVisitor();
+  }
+  
   @Test
   void testSubtraction() {
     Subtraction subtraction = new Subtraction(
@@ -54,6 +62,6 @@ public class SubtractionTests {
         new Constant(5.0),
         new Constant(3.0));
 
-    assertEquals(new Constant(2.0), subtraction.eval(new Environment()));
+    assertEquals(new Constant(2.0), evaluationVisitor.evaluate(subtraction, vars));
   }
 }

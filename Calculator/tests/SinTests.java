@@ -4,7 +4,15 @@ import org.ioopm.calculator.ast.*;
 import org.junit.jupiter.api.*;
 
 public class SinTests {
+  static Environment vars;
+  static EvaluationVisitor evaluationVisitor;
 
+  @BeforeEach
+  void setUp() {
+    vars = new Environment();
+    evaluationVisitor = new EvaluationVisitor();
+  }
+  
   @Test
   void testSin() {
     Sin sin = new Sin(new Constant(5.0));
@@ -43,6 +51,6 @@ public class SinTests {
   void testSinEval() {
     Sin sin = new Sin(new Constant(0.0));
 
-    assertEquals(new Constant(0.0), sin.eval(new Environment()));
+    assertEquals(new Constant(0.0), evaluationVisitor.evaluate(sin, vars));
   }
 }

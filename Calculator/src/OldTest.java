@@ -1,35 +1,31 @@
 import org.ioopm.calculator.ast.*;
 
-public class Test {
+public class OldTest {
 
   public void testPrinting(String expected, SymbolicExpression e) {
 
     assert expected.equals("" + e) : "Error: expected '" + expected + "' but got '" + e + "'";
     System.out.println("Passed: " + e);
-    
+
     // if (expected.equals("" + e)) {
-    //   System.out.println("Passed: " + e);
+    // System.out.println("Passed: " + e);
     // } else {
-    //   System.out.println("Error: expected '" + expected + "' but got '" + e + "'");
+    // System.out.println("Error: expected '" + expected + "' but got '" + e + "'");
     // }
   }
 
-  public void testEvaluating(SymbolicExpression expected, SymbolicExpression e, Environment vars) 
-  {
-    SymbolicExpression r = e.eval(vars);
-    if (r.equals(expected)) 
-    {
+  public void testEvaluating(SymbolicExpression expected, SymbolicExpression e, Environment vars) {
+    EvaluationVisitor evaluationVisitor = new EvaluationVisitor();
+    SymbolicExpression result = evaluationVisitor.evaluate(e, vars);
+    if (result.equals(expected)) {
       System.out.println("Passed: " + e);
-    } 
-    else 
-    {
+    } else {
       System.out.println("Error: expected '" + expected + "' but got '" + e + "'");
     }
   }
 
-  public static void main(String[] args) 
-  {
-    Test test = new Test();
+  public static void main(String[] args) {
+    OldTest test = new OldTest();
     Constant c1 = new Constant(5);
     Constant c2 = new Constant(2);
     Variable v = new Variable("x");
@@ -69,37 +65,41 @@ public class Test {
 
     Environment vars1 = new Environment();
     // 5 + 37 = 42
-    test.testEvaluating(new Constant(42), 
-                        new Addition(new Constant(5), new Constant(37)), vars1);
+    test.testEvaluating(new Constant(42),
+        new Addition(new Constant(5), new Constant(37)), vars1);
 
     Environment vars2 = new Environment();
-    // (3 + 2) * 4 = 5 * 4            (= 20)
+    // (3 + 2) * 4 = 5 * 4 (= 20)
     test.testEvaluating(new Constant(20),
-                        new Multiplication(new Addition(new Constant(3), new Constant(2)),
-                                          new Constant(4)), vars2);
+        new Multiplication(new Addition(new Constant(3), new Constant(2)),
+            new Constant(4)),
+        vars2);
 
     Environment vars3 = new Environment();
     // (2 + 3) + x = 5 + x
     test.testEvaluating(new Addition(new Constant(5), new Variable("x")),
-                        new Addition(new Addition(new Constant(2), new Constant(3)),
-                                    new Variable("x")), vars3);
+        new Addition(new Addition(new Constant(2), new Constant(3)),
+            new Variable("x")),
+        vars3);
 
     Environment vars4 = new Environment();
-    // (10 - 4) / (2 + 1) = 6 / 3       (= 2)                                
-    test.testEvaluating(new Constant(2), 
-                        new Division(new Subtraction(new Constant(10), new Constant(4)),
-                                    new Addition(new Constant(2), 
-                                    new Constant(1))), vars4);           
-                                    
+    // (10 - 4) / (2 + 1) = 6 / 3 (= 2)
+    test.testEvaluating(new Constant(2),
+        new Division(new Subtraction(new Constant(10), new Constant(4)),
+            new Addition(new Constant(2),
+                new Constant(1))),
+        vars4);
+
     Environment vars5 = new Environment();
     Variable x = new Variable("x");
 
     vars5.put(x, new Constant(8));
 
     // (5 + x) * 2 = 26
-    test.testEvaluating(new Constant(26), 
-                        new Multiplication(new Addition(new Constant(5), new Variable("x")),
-                        new Constant(2)),vars5);
+    test.testEvaluating(new Constant(26),
+        new Multiplication(new Addition(new Constant(5), new Variable("x")),
+            new Constant(2)),
+        vars5);
 
     NamedConstant pi = new NamedConstant("pi", Math.PI);
     NamedConstant e = new NamedConstant("e", Math.E);
@@ -116,14 +116,14 @@ public class Test {
     Assignment assignment = new Assignment(new Constant(5), new Variable("x"));
     test.testEvaluating(new Constant(5), assignment, vars6);
 
-    try 
-    {
+    try {
       Assignment invalid = new Assignment(new Constant(43), answer);
-      invalid.eval(vars6);
+
+      EvaluationVisitor evaluationVisitor = new EvaluationVisitor();
+      evaluationVisitor.evaluate(invalid, vars6);
+
       System.out.println("Error: expected IllegalAssignmentException");
-    } 
-    catch (IllegalAssignmentException e1) 
-    {
+    } catch (IllegalAssignmentException e1) {
       System.out.println("Passed: cannot redefine named constant");
     }
   }

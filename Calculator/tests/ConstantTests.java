@@ -4,6 +4,15 @@ import org.ioopm.calculator.ast.*;
 import org.junit.jupiter.api.*;
 
 public class ConstantTests {
+  static Environment vars = null;
+  static EvaluationVisitor evaluationVisitor = null;
+
+  @BeforeEach
+  void setUp()
+  {
+    vars = new Environment();
+    evaluationVisitor = new EvaluationVisitor();
+  }
 
     @Test
     void testConstant() {
@@ -45,8 +54,6 @@ public class ConstantTests {
     @Test
     void testConstantEval() {
         Constant constant = new Constant(42.0);
-        Environment vars = new Environment();
-
-        assertEquals(constant, constant.eval(vars));
+        assertEquals(constant, evaluationVisitor.evaluate(constant, vars));
     }
 }

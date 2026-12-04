@@ -4,6 +4,14 @@ import org.ioopm.calculator.ast.*;
 import org.junit.jupiter.api.*;
 
 public class CosTests {
+  static Environment vars;
+  static EvaluationVisitor evaluationVisitor;
+
+  @BeforeEach
+  void setUp() {
+    vars = new Environment();
+    evaluationVisitor = new EvaluationVisitor();
+  }
 
   @Test
   void testCos() {
@@ -43,6 +51,6 @@ public class CosTests {
   void testCosEval() {
     Cos cos = new Cos(new Constant(0.0));
 
-    assertEquals(new Constant(1.0), cos.eval(new Environment()));
+    assertEquals(new Constant(1.0), evaluationVisitor.evaluate(cos, vars));
   }
 }

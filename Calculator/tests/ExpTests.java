@@ -4,6 +4,14 @@ import org.ioopm.calculator.ast.*;
 import org.junit.jupiter.api.*;
 
 public class ExpTests {
+  static Environment vars;
+  static EvaluationVisitor evaluationVisitor;
+
+  @BeforeEach
+  void setUp() {
+    vars = new Environment();
+    evaluationVisitor = new EvaluationVisitor();
+  }
 
   @Test
   void testExp() {
@@ -43,6 +51,6 @@ public class ExpTests {
   void testExpEval() {
     Exp exp = new Exp(new Constant(0.0));
 
-    assertEquals(new Constant(1.0), exp.eval(new Environment()));
+    assertEquals(new Constant(1.0), evaluationVisitor.evaluate(exp, vars));
   }
 }

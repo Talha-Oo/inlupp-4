@@ -4,6 +4,15 @@ import org.ioopm.calculator.ast.*;
 import org.junit.jupiter.api.*;
 
 public class VariableTests {
+  static Environment vars;
+  static EvaluationVisitor evaluationVisitor;
+
+  @BeforeEach
+  void setUp() {
+    vars = new Environment();
+    evaluationVisitor = new EvaluationVisitor();
+  }
+  
   @Test
   void testVariable() {
     Variable variable = new Variable("x");
@@ -41,9 +50,9 @@ public class VariableTests {
     
     Variable variable = new Variable("x");
     vars.put(variable, new Constant(42.0));
-    assertEquals(new Constant(42.0), variable.eval(vars));
+    assertEquals(new Constant(42.0), evaluationVisitor.evaluate(variable, vars));
 
     Variable missing = new Variable("missing");
-    assertEquals(missing, missing.eval(vars));
+    assertEquals(missing, evaluationVisitor.evaluate(missing, vars));
   }
 }

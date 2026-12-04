@@ -8,6 +8,7 @@ public class EvaluationVisitor implements Visitor {
     return topLevel.accept(this);
   }
 
+  @Override
   public SymbolicExpression visitAddition(Addition n) {
     SymbolicExpression lhs = n.getLhs().accept(this);
     SymbolicExpression rhs = n.getRhs().accept(this);
@@ -19,6 +20,7 @@ public class EvaluationVisitor implements Visitor {
     }
   }
 
+  @Override
   public SymbolicExpression visitAssignment(Assignment n) {
     SymbolicExpression lhs = n.getLhs().accept(this);
     SymbolicExpression rhs = n.getRhs();
@@ -33,14 +35,17 @@ public class EvaluationVisitor implements Visitor {
     return lhs;
   }
 
+  @Override
   public SymbolicExpression visitClear(Clear n) {
     return n;
   }
 
+  @Override
   public SymbolicExpression visitConstant(Constant n) {
     return n;
   }
 
+  @Override
   public SymbolicExpression visitCos(Cos n) {
     SymbolicExpression expr = n.getExpr().accept(this);
 
@@ -51,6 +56,7 @@ public class EvaluationVisitor implements Visitor {
     }
   }
 
+  @Override
   public SymbolicExpression visitDivision(Division n) {
     SymbolicExpression lhs = n.getLhs().accept(this);
     SymbolicExpression rhs = n.getRhs().accept(this);
@@ -62,6 +68,7 @@ public class EvaluationVisitor implements Visitor {
     }
   }
 
+  @Override
   public SymbolicExpression visitExp(Exp n) {
 
     SymbolicExpression expr = n.getExpr().accept(this);
@@ -74,6 +81,7 @@ public class EvaluationVisitor implements Visitor {
 
   }
 
+  @Override
   public SymbolicExpression visitLog(Log n) {
     SymbolicExpression expr = n.getExpr().accept(this);
 
@@ -84,6 +92,7 @@ public class EvaluationVisitor implements Visitor {
     }
   }
 
+  @Override
   public SymbolicExpression visitMultiplication(Multiplication n) {
     SymbolicExpression lhs = n.getLhs().accept(this);
     SymbolicExpression rhs = n.getRhs().accept(this);
@@ -95,6 +104,7 @@ public class EvaluationVisitor implements Visitor {
     }
   }
 
+  @Override
   public SymbolicExpression visitNegation(Negation n) {
     SymbolicExpression expr = n.getExpr().accept(this);
 
@@ -105,10 +115,12 @@ public class EvaluationVisitor implements Visitor {
     }
   }
 
+  @Override
   public SymbolicExpression visitQuit(Quit n) {
     return n;
   }
 
+  @Override
   public SymbolicExpression visitSin(Sin n) {
     SymbolicExpression expr = n.getExpr().accept(this);
 
@@ -119,6 +131,7 @@ public class EvaluationVisitor implements Visitor {
     }
   }
 
+  @Override
   public SymbolicExpression visitSubtraction(Subtraction n) {
     SymbolicExpression lhs = n.getLhs().accept(this);
     SymbolicExpression rhs = n.getRhs().accept(this);
@@ -130,6 +143,7 @@ public class EvaluationVisitor implements Visitor {
     }
   }
 
+  @Override
   public SymbolicExpression visitVariable(Variable n) {
     SymbolicExpression value = this.env.get(n);
     if (value != null) {
@@ -139,6 +153,7 @@ public class EvaluationVisitor implements Visitor {
     return n;
   }
 
+  @Override
   public SymbolicExpression visitVars(Vars n) {
     return n;
   }

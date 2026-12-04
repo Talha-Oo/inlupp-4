@@ -4,7 +4,15 @@ import org.ioopm.calculator.ast.*;
 import org.junit.jupiter.api.*;
 
 public class MultiplicationTests {
+  static Environment vars;
+  static EvaluationVisitor evaluationVisitor;
 
+  @BeforeEach
+  void setUp() {
+    vars = new Environment();
+    evaluationVisitor = new EvaluationVisitor();
+  }
+  
   @Test
   void testMultiplication() {
     Multiplication multiplication = new Multiplication(
@@ -54,6 +62,6 @@ public class MultiplicationTests {
         new Constant(2.0),
         new Constant(3.0));
 
-    assertEquals(new Constant(6.0), multiplication.eval(new Environment()));
+    assertEquals(new Constant(6.0), evaluationVisitor.evaluate(multiplication, vars));
   }
 }

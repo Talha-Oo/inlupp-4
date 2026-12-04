@@ -6,7 +6,7 @@ Please enter an expression: > Result: 30.0
 
 Please enter an expression: > Result: 25.0
 
-Please enter an expression: > Result: ({ans=25.0, x=30.0})
+Please enter an expression: Variables: ans = 25.0, x = 30.0
 
 Please enter an expression: 
 Goodbye!

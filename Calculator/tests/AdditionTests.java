@@ -1,9 +1,18 @@
 import static org.junit.jupiter.api.Assertions.*;
 
 import org.ioopm.calculator.ast.*;
+import org.ioopm.calculator.parser.CalculatorParser;
 import org.junit.jupiter.api.*;
 
 public class AdditionTests {
+  static Environment vars;
+  static EvaluationVisitor evaluationVisitor;
+
+  @BeforeEach
+  void setUp() {
+    vars = new Environment();
+    evaluationVisitor = new EvaluationVisitor();
+  }
 
   @Test
   void testAddition() {
@@ -56,6 +65,6 @@ public class AdditionTests {
         new Constant(2.0),
         new Constant(3.0));
 
-    assertEquals(new Constant(5.0), addition.eval(new Environment()));
+    assertEquals(new Constant(5.0), evaluationVisitor.evaluate(addition, vars));
   }
 }

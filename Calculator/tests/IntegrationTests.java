@@ -4,13 +4,22 @@ import org.ioopm.calculator.ast.*;
 import org.junit.jupiter.api.*;
 
 public class IntegrationTests {
+  static Environment vars;
+  static EvaluationVisitor evaluationVisitor;
+
+  @BeforeEach
+  void setUp() {
+    vars = new Environment();
+    evaluationVisitor = new EvaluationVisitor();
+  }
+  
   @Test
   void testNestedAddition() {
     SymbolicExpression expression = new Addition(
         new Addition(new Constant(2.0), new Constant(3.0)),
         new Constant(4.0));
 
-    assertEquals(new Constant(9.0), expression.eval(new Environment()));
+    assertEquals(new Constant(9.0), evaluationVisitor.evaluate(expression, vars));
   }
 
   @Test
@@ -19,7 +28,7 @@ public class IntegrationTests {
         new Addition(new Constant(2.0), new Constant(3.0)),
         new Constant(4.0));
 
-    assertEquals(new Constant(20.0), expression.eval(new Environment()));
+    assertEquals(new Constant(20.0), evaluationVisitor.evaluate(expression, vars));
   }
 
   @Test
@@ -28,13 +37,13 @@ public class IntegrationTests {
     vars.put(new Variable("x"), new Constant(10.0));
 
     SymbolicExpression expression = new Addition(new Variable("x"), new Constant(5.0));
-    assertEquals(new Constant(15.0), expression.eval(vars));
+    assertEquals(new Constant(15.0), evaluationVisitor.evaluate(expression, vars));
   }
 
   @Test
   void testNestedUnaryAndBinary() {
     SymbolicExpression expression = new Sin(new Addition(new Constant(0.0), new Constant(0.0)));
-    assertEquals(new Constant(0.0), expression.eval(new Environment()));
+    assertEquals(new Constant(0.0), evaluationVisitor.evaluate(expression, vars));
   }
 
   @Test
@@ -68,10 +77,10 @@ public class IntegrationTests {
     Environment vars = new Environment();
 
     Assignment assignment = new Assignment(new Constant(10.0), new Variable("x"));
-    assignment.eval(vars);
+    evaluationVisitor.evaluate(assignment, vars);
 
     SymbolicExpression expression = new Addition(new Variable("x"), new Constant(5.0));
-    assertEquals(new Constant(15.0), expression.eval(vars));
+    assertEquals(new Constant(15.0), evaluationVisitor.evaluate(expression, vars));
   }
 
   @Test
@@ -83,7 +92,7 @@ public class IntegrationTests {
         new NamedConstant("pi", Math.PI));
 
     assertThrows(IllegalAssignmentException.class, () -> {
-      assignment.eval(vars);
+      evaluationVisitor.evaluate(assignment, vars);
     });
   }
 
@@ -92,7 +101,7 @@ public class IntegrationTests {
     Assignment assignment = new Assignment(new Constant(10.0), new Constant(5.0));
 
     assertThrows(ClassCastException.class, () -> {
-      assignment.eval(new Environment());
+      evaluationVisitor.evaluate(assignment, vars);
     });
   }
 }
