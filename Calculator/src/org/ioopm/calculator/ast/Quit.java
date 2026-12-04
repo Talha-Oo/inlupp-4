@@ -13,4 +13,11 @@ public class Quit extends Command
   {
     return theInstance;
   }  
+
+  // Sprint 4
+
+  @Override
+  public SymbolicExpression accept(Visitor v) {
+    return v.visitQuit(this);
+  }
 }

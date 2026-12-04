@@ -62,16 +62,16 @@ public class Variable extends Atom
    * @param vars the environment containing variable values
    * @return the stored value or this variable if no value is found
    */
-  public SymbolicExpression eval(Environment vars)
-  {
-    SymbolicExpression value = vars.get(this);
-    if(value != null)
-    {
-      return value;
-    }
+  // public SymbolicExpression eval(Environment vars)
+  // {
+  //   SymbolicExpression value = vars.get(this);
+  //   if(value != null)
+  //   {
+  //     return value;
+  //   }
     
-    return this;
-  }
+  //   return this;
+  // }
 
   /**
    * Returns the hash code of this variable based on its identifier.
@@ -80,5 +80,12 @@ public class Variable extends Atom
   public int hashCode()
   {
     return identifier.hashCode();
+  }
+
+  // Sprint 4
+
+  @Override
+  public SymbolicExpression accept(Visitor v) {
+    return v.visitVariable(this);
   }
 }

@@ -40,12 +40,12 @@ public abstract class SymbolicExpression {
     throw new RuntimeException("getvalue() called on expression which is not a constant");
   }
 
-  /**
-   * Evaluates this symbolic expression using the supplied environment.
-   * @param vars the environment containing variable values
-   * @return the evaluated expression
-  */
-  public abstract SymbolicExpression eval(Environment vars);
+  // /**
+  //  * Evaluates this symbolic expression using the supplied environment.
+  //  * @param vars the environment containing variable values
+  //  * @return the evaluated expression
+  // */
+  // public abstract SymbolicExpression eval(Environment vars);
 
 
   /**
@@ -65,4 +65,8 @@ public abstract class SymbolicExpression {
   {
     return false;
   }
+
+  // Sprint 4
+  
+  public abstract SymbolicExpression accept(Visitor v);
 }

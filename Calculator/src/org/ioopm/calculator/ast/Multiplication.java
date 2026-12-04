@@ -35,18 +35,25 @@ public class Multiplication extends Binary
    * @param vars the environment containing variable values
    * @return the resulting constant or unevaluated multiplication expression
   */
-  public SymbolicExpression eval(Environment vars) 
-  {
-    SymbolicExpression lhs = super.getLhs().eval(vars);
-    SymbolicExpression rhs = super.getRhs().eval(vars);
+  // public SymbolicExpression eval(Environment vars) 
+  // {
+  //   SymbolicExpression lhs = super.getLhs().eval(vars);
+  //   SymbolicExpression rhs = super.getRhs().eval(vars);
 
-    if (lhs.isConstant() && rhs.isConstant()) 
-    {
-      return new Constant(lhs.getValue() * rhs.getValue());
-    } 
-    else 
-    {
-      return new Multiplication(lhs, rhs);
-    }
+  //   if (lhs.isConstant() && rhs.isConstant()) 
+  //   {
+  //     return new Constant(lhs.getValue() * rhs.getValue());
+  //   } 
+  //   else 
+  //   {
+  //     return new Multiplication(lhs, rhs);
+  //   }
+  // }
+
+  // Sprint 4
+
+  @Override
+  public SymbolicExpression accept(Visitor v) {
+    return v.visitMultiplication(this);
   }
 }

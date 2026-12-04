@@ -33,17 +33,24 @@ public class Log extends Unary
    * @param vars the environment containing variable values
    * @return the resulting constant or unevaluated logarithm expression
   */
-  public SymbolicExpression eval(Environment vars) 
-  {
-    SymbolicExpression expr = super.getExpr().eval(vars);
+  // public SymbolicExpression eval(Environment vars) 
+  // {
+  //   SymbolicExpression expr = super.getExpr().eval(vars);
 
-    if (expr.isConstant()) 
-    {
-      return new Constant(Math.log(expr.getValue()));
-    } 
-    else 
-    {
-      return new Log(expr);
-    }
+  //   if (expr.isConstant()) 
+  //   {
+  //     return new Constant(Math.log(expr.getValue()));
+  //   } 
+  //   else 
+  //   {
+  //     return new Log(expr);
+  //   }
+  // }
+
+  // Sprint 4
+
+  @Override
+  public SymbolicExpression accept(Visitor v) {
+    return v.visitLog(this);
   }
 }
