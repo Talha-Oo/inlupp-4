@@ -1,0 +1,15 @@
+Please enter an expression: > Result: 15.0
+
+Please enter an expression: > Result: 30.0
+
+Please enter an expression: > Result: 30.0
+
+Please enter an expression: > Result: 25.0
+
+Please enter an expression: Variables: ans = 25.0, x = 30.0
+
+Please enter an expression: 
+Goodbye!
+Expressions entered: 4
+Successfully evaluated: 4
+Fully evaluated: 4

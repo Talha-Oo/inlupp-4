@@ -12,6 +12,9 @@ public class Vars extends Command {
   {
     return theInstance;
   }
+
+  // Sprint 4
+
   @Override
   public SymbolicExpression accept(Visitor v) {
     return v.visitVars(this);

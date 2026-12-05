@@ -1,9 +1,18 @@
 {
     "java.project.sourcePaths": [
         "src",
-        "test"
+        "tests"
     ],
+    "java.project.outputPath": "classes",
     "java.project.referencedLibraries": [
         "junit-platform-console-standalone-1.13.4.jar"
+    ],
+    "spellright.language": [
+        "en"
+    ],
+    "spellright.documentTypes": [
+        "markdown",
+        "latex",
+        "plaintext"
     ]
 }

@@ -1,0 +1,9 @@
+{
+    "java.project.sourcePaths": [
+        "Calculator/src",
+        "Calculator/tests"
+    ],
+    "java.project.referencedLibraries": [
+        "Calculator/junit-platform-console-standalone-1.13.4.jar"
+    ]
+}

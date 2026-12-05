@@ -146,9 +146,4 @@ public class ReassignmentChecker implements Visitor {
 
     return null;
 }
-
-@Override
-public SymbolicExpression visitNamedConstant(NamedConstant namedConstant) {
-    return namedConstant;
-}
 }

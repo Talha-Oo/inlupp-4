@@ -1,4 +1,3 @@
-
 package org.ioopm.calculator.ast;
 
 public class Scope extends SymbolicExpression {
@@ -21,24 +20,6 @@ public class Scope extends SymbolicExpression {
      */
     public SymbolicExpression getExpression() {
         return expression;
-    }
-
-    /**
-     * Evaluates the expression in a new local environment.
-     *
-     * @param vars the global environment
-     * @return the evaluated expression
-     */
-    @Override
-    public SymbolicExpression eval(Environment vars) {
-        EnvironmentStack stack = new EnvironmentStack(vars);
-        stack.pushEnvironment();
-
-        try {
-            return expression.eval(stack);
-        } finally {
-            stack.popEnvironment();
-        }
     }
 
     /**

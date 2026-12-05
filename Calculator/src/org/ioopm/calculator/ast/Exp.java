@@ -18,7 +18,7 @@ public class Exp extends Unary
    */
   public String getName()
   {
-    return "exp";
+    return "Exp";
   }
 
   /**
@@ -35,19 +35,22 @@ public class Exp extends Unary
    * @param vars the environment containing variable values
    * @return the resulting constant or unevaluated exponential expression
   */
-  public SymbolicExpression eval(Environment vars) 
-  {
-    SymbolicExpression expr = super.getExpr().eval(vars);
+  // public SymbolicExpression eval(Environment vars) 
+  // {
+  //   SymbolicExpression expr = super.getExpr().eval(vars);
 
-    if (expr.isConstant()) 
-    {
-      return new Constant(Math.exp(expr.getValue()));
-    } 
-    else 
-    {
-      return new Exp(expr);
-    }
-  }
+  //   if (expr.isConstant()) 
+  //   {
+  //     return new Constant(Math.exp(expr.getValue()));
+  //   } 
+  //   else 
+  //   {
+  //     return new Exp(expr);
+  //   }
+  // }
+
+  // Sprint 4
+
   @Override
   public SymbolicExpression accept(Visitor v) {
     return v.visitExp(this);

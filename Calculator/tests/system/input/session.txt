@@ -1,0 +1,6 @@
+10 + 5
+ans * 2
+ans = x
+x - 5
+Vars
+Quit

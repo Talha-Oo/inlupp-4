@@ -162,14 +162,10 @@ public class EvaluationVisitor implements Visitor {
   public SymbolicExpression visitScope(Scope n) {
     this.env.pushEnvironment();
 
-      try {
+    try {
         return n.getExpression().accept(this);
-      } finally {
+    } finally {
         this.env.popEnvironment();
-      }
-  }
-  @Override
-  public SymbolicExpression visitNamedConstant(NamedConstant namedConstant) {
-    return namedConstant;
-  }
+    }
+}
 }
