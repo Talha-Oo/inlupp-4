@@ -42,4 +42,8 @@ public class Assignment extends Binary
     vars.put(var, lhs);
     return lhs; 
   }
+  @Override
+  public SymbolicExpression accept(Visitor v) {
+    return v.visitAssignment(this);
+  }
 }

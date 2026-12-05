@@ -48,9 +48,14 @@ public class Negation extends Unary
     }
   }
 
+  @Override
   public String toString()
   {
-    return this.getName() + this.getExpr();
+    return "-(" + this.getExpr() + ")";
   }
 
+  @Override
+  public SymbolicExpression accept(Visitor v) {
+    return v.visitNegation(this);
+  }
 }

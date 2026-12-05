@@ -30,6 +30,8 @@ public interface Visitor {
   public SymbolicExpression visitVariable(Variable n);
 
   public SymbolicExpression visitVars(Vars n);
+
+  public SymbolicExpression visitNamedConstant(NamedConstant n);
   
   public SymbolicExpression visitScope(Scope n);
 }

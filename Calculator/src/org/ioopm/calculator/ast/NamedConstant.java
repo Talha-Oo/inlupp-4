@@ -85,4 +85,8 @@ public class NamedConstant extends Atom
   public String toString() {
     return String.valueOf(this.identifier);
   }
+  @Override
+  public SymbolicExpression accept(Visitor v) {
+    return v.visitNamedConstant(this);
+  }
 }

@@ -30,15 +30,14 @@ public abstract class SymbolicExpression {
     return 0;
   }
 
-  /**
-   * Returns the value of this expression.
-   * @return the value
-   * @throws RuntimeException if the expression is not a constant
-   */
-  public double getValue()
-  {
-    throw new RuntimeException("getvalue() called on expression which is not a constant");
-  }
+    /**
+    * Returns the value of this expression.
+    * @return the value
+    * @throws RuntimeException if the expression is not a constant
+    */
+    public double getValue(){
+      throw new RuntimeException("getvalue() called on expression which is not a constant");
+    }
 
   /**
    * Evaluates this symbolic expression using the supplied environment.
@@ -47,7 +46,12 @@ public abstract class SymbolicExpression {
   */
   public abstract SymbolicExpression eval(Environment vars);
 
-
+/**
+ * Accepts a visitor.
+ * @param v the visitor
+ * @return the result of the visitor
+ */
+public abstract SymbolicExpression accept(Visitor v);
   /**
    * Indicates whether this expression represents a command.
    * @return false by default

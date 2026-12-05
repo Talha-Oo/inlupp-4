@@ -47,4 +47,8 @@ public class Cos extends Unary {
       return new Cos(expr);
     }
   }
+  @Override
+  public SymbolicExpression accept(Visitor v) {
+    return v.visitCos(this);
+  }
 }

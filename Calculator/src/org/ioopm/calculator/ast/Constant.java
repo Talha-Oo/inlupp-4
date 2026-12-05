@@ -86,5 +86,10 @@ public class Constant extends Atom {
   public String toString() {
     return String.valueOf(this.value);
   }
+
+  @Override
+  public SymbolicExpression accept(Visitor v) {
+    return v.visitConstant(this);
+  }
 }
 

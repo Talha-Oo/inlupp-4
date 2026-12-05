@@ -47,5 +47,9 @@ public class Sin extends Unary  {
       return new Sin(expr);
     }
   }
+  @Override
+  public SymbolicExpression accept(Visitor v) {
+    return v.visitSin(this);
+  }
 }
 

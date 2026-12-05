@@ -46,4 +46,8 @@ public class Log extends Unary
       return new Log(expr);
     }
   }
+  @Override
+  public SymbolicExpression accept(Visitor v) {
+    return v.visitLog(this);
+  }
 }

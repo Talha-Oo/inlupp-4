@@ -115,4 +115,8 @@ public class NamedConstantChecker implements Visitor {
     n.getExpression().accept(this);
     return null;
   }
+  @Override
+  public SymbolicExpression visitNamedConstant(NamedConstant namedConstant) {
+    return namedConstant;
+}
 }

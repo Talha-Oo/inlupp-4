@@ -49,4 +49,8 @@ public class Multiplication extends Binary
       return new Multiplication(lhs, rhs);
     }
   }
+  @Override
+  public SymbolicExpression accept(Visitor v) {
+    return v.visitMultiplication(this);
+  }
 }

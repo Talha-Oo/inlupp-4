@@ -48,4 +48,8 @@ public class Exp extends Unary
       return new Exp(expr);
     }
   }
+  @Override
+  public SymbolicExpression accept(Visitor v) {
+    return v.visitExp(this);
+  }
 }

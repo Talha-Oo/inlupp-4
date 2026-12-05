@@ -81,4 +81,8 @@ public class Variable extends Atom
   {
     return identifier.hashCode();
   }
+  @Override
+  public SymbolicExpression accept(Visitor v) {
+    return v.visitVariable(this);
+  }
 }
