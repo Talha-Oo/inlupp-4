@@ -32,4 +32,6 @@ public interface Visitor {
   public SymbolicExpression visitVars(Vars n);
   
   public SymbolicExpression visitScope(Scope n);
+
+  public SymbolicExpression visitConditional(Conditional n);
 }

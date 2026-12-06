@@ -5,6 +5,7 @@ import java.util.Scanner;
 import org.ioopm.calculator.ast.Clear;
 import org.ioopm.calculator.ast.Environment;
 import org.ioopm.calculator.ast.EvaluationVisitor;
+import org.ioopm.calculator.ast.FreeVariableException;
 import org.ioopm.calculator.ast.IllegalAssignmentException;
 import org.ioopm.calculator.ast.NamedConstantChecker;
 import org.ioopm.calculator.ast.Quit;
@@ -107,6 +108,11 @@ public class Calculator {
           store.clear();
           store.putAll(backup);
 
+        } catch (FreeVariableException e) {
+
+          System.out.println(e.getMessage());
+          store.clear();
+          store.putAll(backup);
         }
       }
     }

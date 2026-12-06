@@ -24,6 +24,7 @@ public class CalculatorParser {
     private static String LOG = "Log";
     private static String EXP = "Exp";
     private static char ASSIGNMENT = '=';
+    private static String IF = "if";
 
     // Reserved names that cannot be used as variable names.
     private final ArrayList<String> unallowedVars = new ArrayList<String>(Arrays.asList(
@@ -44,7 +45,7 @@ public class CalculatorParser {
      * Parses an input string into a symbolic expression.
      * 
      * @param inputString the input string to parse
-     * @param vars the environment containing the variables
+     * @param vars        the environment containing the variables
      * @return the parsed symbolic expression
      * @throws IOException if reading the next token fails
      */
@@ -61,7 +62,7 @@ public class CalculatorParser {
      * Determines whether the input is a command or an assignment.
      * 
      * @return the parsed symbolic expression
-     * @throws IOException if reading the next token fails
+     * @throws IOException          if reading the next token fails
      * @throws SyntaxErrorException if the input is not a valid expression
      */
     private SymbolicExpression statement() throws IOException {
@@ -111,7 +112,7 @@ public class CalculatorParser {
      * Parses an assignment and its right-hand side.
      * 
      * @return the parsed symbolic expression
-     * @throws IOException if reading the next token fails
+     * @throws IOException          if reading the next token fails
      * @throws SyntaxErrorException if the assignment uses an invalid variable name
      */
     private SymbolicExpression assignment() throws IOException {
@@ -140,7 +141,7 @@ public class CalculatorParser {
      * Parses the current token as a valid identifier.
      * 
      * @return a named constant or a variable
-     * @throws IOException if reading the next token fails
+     * @throws IOException                if reading the next token fails
      * @throws IllegalExpressionException if the identifier is reserved
      */
     private SymbolicExpression identifier() throws IOException {
@@ -205,38 +206,112 @@ public class CalculatorParser {
         return result;
     }
 
+    private SymbolicExpression conditional() throws IOException {
+        this.st.nextToken();
+
+        if (this.st.ttype != StreamTokenizer.TT_WORD) {
+            throw new SyntaxErrorException("Expected an identifier after 'if'");
+        }
+
+        SymbolicExpression identifier1 = identifier();
+
+        this.st.nextToken();
+
+        String operator;
+        if (this.st.ttype == '<' || this.st.ttype == '>') {
+            operator = String.valueOf((char) this.st.ttype);
+
+            this.st.nextToken();
+            if (this.st.ttype == '=') {
+                operator += "=";
+            } else {
+                this.st.pushBack();
+            }
+        } else if (this.st.ttype == '=') {
+            this.st.nextToken();
+            if (this.st.ttype != '=') {
+                throw new SyntaxErrorException("Expected '=='");
+            }
+            operator = "==";
+        } else {
+            throw new SyntaxErrorException("Expected a comparison operator");
+        }
+
+        this.st.nextToken();
+
+        if (this.st.ttype != StreamTokenizer.TT_WORD) {
+            throw new SyntaxErrorException("Expected a second identifier");
+        }
+
+        SymbolicExpression identifier2 = identifier();
+
+        this.st.nextToken();
+
+        if (this.st.ttype != '{') {
+            throw new SyntaxErrorException("Expected '{' after the condition");
+        }
+
+        SymbolicExpression trueScope = primary();
+
+        // Expect the else keyword
+        this.st.nextToken();
+
+        if (this.st.ttype != StreamTokenizer.TT_WORD || !this.st.sval.equals("else")) {
+            throw new SyntaxErrorException("Expected 'else'");
+        }
+
+        // Parse the false scope
+        this.st.nextToken();
+
+        if (this.st.ttype != '{') {
+            throw new SyntaxErrorException("Expected '{' after 'else'");
+        }
+
+        SymbolicExpression falseScope = primary();
+
+        return new Conditional(
+                (Variable) identifier1,
+                (Variable) identifier2,
+                operator,
+                (Scope) trueScope,
+                (Scope) falseScope);
+    }
+
     /**
      * Parses a primary expression, such as a scope, parenthesized
      * expression, unary operation, number, or identifier.
      * 
      * @return the parsed symbolic expression
-     * @throws IOException if reading the next token fails
+     * @throws IOException          if reading the next token fails
      * @throws SyntaxErrorException if a closing parenthesis or brace is missing
      */
     private SymbolicExpression primary() throws IOException {
         SymbolicExpression result;
+
         if (this.st.ttype == '{') {
             this.st.nextToken();
             result = new Scope(assignment());
+
             if (this.st.nextToken() != '}') {
                 throw new SyntaxErrorException("expected '}'");
             }
         } else if (this.st.ttype == '(') {
             this.st.nextToken();
             result = assignment();
-            // Check that the closing parenthesis is present.
+
             if (this.st.nextToken() != ')') {
                 throw new SyntaxErrorException("expected ')'");
             }
         } else if (this.st.ttype == NEGATION) {
             result = unary();
         } else if (this.st.ttype == StreamTokenizer.TT_WORD) {
-            if (st.sval.equals(SIN) ||
-                    st.sval.equals(COS) ||
-                    st.sval.equals(EXP) ||
-                    st.sval.equals(NEG) ||
-                    st.sval.equals(LOG)) {
-
+            if (this.st.sval.equals(IF)) {
+                result = conditional();
+            } else if (this.st.sval.equals(SIN) ||
+                    this.st.sval.equals(COS) ||
+                    this.st.sval.equals(EXP) ||
+                    this.st.sval.equals(NEG) ||
+                    this.st.sval.equals(LOG)) {
                 result = unary();
             } else {
                 result = identifier();
@@ -245,6 +320,7 @@ public class CalculatorParser {
             this.st.pushBack();
             result = number();
         }
+
         return result;
     }
 
@@ -277,7 +353,7 @@ public class CalculatorParser {
      * Parses a number from the current input.
      * 
      * @return the parsed symbolic expression
-     * @throws IOException if reading the next token fails
+     * @throws IOException          if reading the next token fails
      * @throws SyntaxErrorException if the next token is not a number
      */
     private SymbolicExpression number() throws IOException {

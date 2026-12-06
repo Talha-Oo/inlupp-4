@@ -163,9 +163,62 @@ public class EvaluationVisitor implements Visitor {
     this.env.pushEnvironment();
 
     try {
-        return n.getExpression().accept(this);
+      return n.getExpression().accept(this);
     } finally {
-        this.env.popEnvironment();
+      this.env.popEnvironment();
     }
-}
+  }
+
+  private boolean performOperation(SymbolicExpression value1, String operator, SymbolicExpression value2) {
+    if (operator.equals("<")) {
+
+      return value1.getValue() < value2.getValue();
+
+    } else if (operator.equals(">")) {
+
+      return value1.getValue() > value2.getValue();
+
+    } else if (operator.equals("<=")) {
+
+      return value1.getValue() <= value2.getValue();
+
+    } else if (operator.equals(">=")) {
+
+      return value1.getValue() >= value2.getValue();
+
+    } else if (operator.equals("==")) {
+
+      return value1.getValue() == value2.getValue();
+      
+    } else {
+
+      throw new IllegalArgumentException("Unknown operator: " + operator);
+    }
+  }
+
+  @Override
+  public SymbolicExpression visitConditional(Conditional n) {
+    Variable identifier1 = n.getIdentifier1();
+    Variable identifier2 = n.getIdentifier2();
+    String operator = n.getOperator();
+    Scope trueScope = n.getTrueScope();
+    Scope falseScope = n.getFalseScope();
+
+    SymbolicExpression value1 = visitVariable(identifier1);
+    SymbolicExpression value2 = visitVariable(identifier2);
+
+    if (!value1.isConstant() || !value2.isConstant()) {
+      throw new FreeVariableException("Error: conditional comparison requires both variables to be defined");
+    }
+
+    boolean result = performOperation(value1, operator, value2);
+
+    if(result)
+    {
+      return visitScope(trueScope);
+    }
+
+    return visitScope(falseScope);
+  }
+
 }

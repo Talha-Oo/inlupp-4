@@ -115,4 +115,12 @@ public class NamedConstantChecker implements Visitor {
     n.getExpression().accept(this);
     return null;
   }
+
+  @Override
+  public SymbolicExpression visitConditional(Conditional n) {
+    n.getTrueScope().accept(this);
+    n.getFalseScope().accept(this);
+    
+    return null;
+  }
 }
