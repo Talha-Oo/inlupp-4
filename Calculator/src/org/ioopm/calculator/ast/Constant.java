@@ -64,6 +64,11 @@ public class Constant extends Atom {
     return this.value == other.value;
   }
 
+  @Override
+public int hashCode() {
+    return Double.hashCode(value);
+}
+
   // public SymbolicExpression eval(Environment vars)
   // {
   // return this;

@@ -32,4 +32,14 @@ public interface Visitor {
   public SymbolicExpression visitVars(Vars n);
   
   public SymbolicExpression visitScope(Scope n);
+
+  public SymbolicExpression visitConditional(Conditional n);
+
+  public SymbolicExpression visitSequence(Sequence n);
+
+  public SymbolicExpression visitFunctionDeclaration(FunctionDeclaration n);
+
+  public SymbolicExpression visitFunctionCall(FunctionCall n);
+
+  public SymbolicExpression visitEnd(End n);
 }

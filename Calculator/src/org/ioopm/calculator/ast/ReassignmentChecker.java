@@ -128,7 +128,6 @@ public class ReassignmentChecker implements Visitor {
     return null;
   }
 
-
   // When entering a scope, save the current assignments.
   // Restore them when leaving the scope so assignments inside it
   // do not affect the surrounding scope.
@@ -137,13 +136,45 @@ public class ReassignmentChecker implements Visitor {
     ArrayList<Variable> previousAssignedVars = new ArrayList<>(assignedVars);
 
     try {
-        n.getExpression().accept(this);
-    } 
-    finally {
+      n.getExpression().accept(this);
+    } finally {
       assignedVars.clear();
       assignedVars.addAll(previousAssignedVars);
     }
 
     return null;
-}
+  }
+
+  @Override
+  public SymbolicExpression visitConditional(Conditional n) {
+    n.getTrueScope().accept(this);
+    n.getFalseScope().accept(this);
+
+    return null;
+  }
+
+  @Override
+  public SymbolicExpression visitSequence(Sequence n) {
+    for (SymbolicExpression expression : n.getExpressions()) {
+        expression.accept(this);
+    }
+
+    return n;
+  }
+
+  @Override
+  public SymbolicExpression visitFunctionDeclaration(FunctionDeclaration n) { 
+    n.getBody().accept(this);
+    return n;
+  }
+
+  @Override
+  public SymbolicExpression visitFunctionCall(FunctionCall n) {
+    return n;
+  }
+
+  @Override
+  public SymbolicExpression visitEnd(End n) {
+    return n;
+  }
 }
