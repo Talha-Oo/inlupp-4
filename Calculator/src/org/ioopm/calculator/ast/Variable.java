@@ -9,6 +9,10 @@ public class Variable extends Atom implements Comparable<Variable>
   */
   public Variable(String identifier)
   {
+    if (identifier == null) {
+        throw new IllegalArgumentException("Variable identifier is null");
+    }
+    
     this.identifier = identifier;
   }
 

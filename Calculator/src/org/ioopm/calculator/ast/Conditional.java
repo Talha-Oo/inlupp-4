@@ -1,13 +1,14 @@
+
 package org.ioopm.calculator.ast;
 
-public class Conditional extends SymbolicExpression{
-  private Variable identifier1;
-  private Variable identifier2;
+public class Conditional extends SymbolicExpression {
+  private SymbolicExpression identifier1;
+  private SymbolicExpression identifier2;
   private String operator;
   private Scope trueScope;
   private Scope falseScope;
 
-  public Conditional(Variable identifier1, Variable identifier2, String operator, 
+  public Conditional(SymbolicExpression identifier1, SymbolicExpression identifier2, String operator,
                   Scope trueScope, Scope falseScope) {
 
     this.identifier1 = identifier1;
@@ -17,34 +18,28 @@ public class Conditional extends SymbolicExpression{
     this.falseScope = falseScope;
   }
 
-  @Override 
-  public SymbolicExpression accept(Visitor v)
-  {
+  @Override
+  public SymbolicExpression accept(Visitor v) {
     return v.visitConditional(this);
   }
 
-  public Variable getIdentifier1()
-  {
+  public SymbolicExpression getIdentifier1() {
     return identifier1;
   }
 
-  public Variable getIdentifier2()
-  {
+  public SymbolicExpression getIdentifier2() {
     return identifier2;
   }
 
-  public String getOperator()
-  {
+  public String getOperator() {
     return operator;
   }
 
-  public Scope getTrueScope()
-  {
+  public Scope getTrueScope() {
     return trueScope;
   }
 
-  public Scope getFalseScope()
-  {
+  public Scope getFalseScope() {
     return falseScope;
   }
 }

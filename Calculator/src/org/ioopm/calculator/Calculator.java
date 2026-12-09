@@ -1,18 +1,11 @@
+
 package org.ioopm.calculator;
 
 import java.io.IOException;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Scanner;
-import org.ioopm.calculator.ast.Clear;
-import org.ioopm.calculator.ast.Environment;
-import org.ioopm.calculator.ast.EvaluationVisitor;
-import org.ioopm.calculator.ast.FreeVariableException;
-import org.ioopm.calculator.ast.IllegalAssignmentException;
-import org.ioopm.calculator.ast.NamedConstantChecker;
-import org.ioopm.calculator.ast.Quit;
-import org.ioopm.calculator.ast.ReassignmentChecker;
-import org.ioopm.calculator.ast.SymbolicExpression;
-import org.ioopm.calculator.ast.Variable;
-import org.ioopm.calculator.ast.Vars;
+import org.ioopm.calculator.ast.*;
 import org.ioopm.calculator.parser.CalculatorParser;
 import org.ioopm.calculator.parser.IllegalExpressionException;
 import org.ioopm.calculator.parser.SyntaxErrorException;
@@ -25,10 +18,13 @@ public class Calculator {
     // skapa tom enviroment och parser
     final CalculatorParser parser = new CalculatorParser();
     final Environment store = new Environment();
+    final Map<String, FunctionDeclaration> functions = new HashMap<>();
+    FunctionDeclaration currentFunction = null;
 
-    final EvaluationVisitor evaluationVisitor = new EvaluationVisitor();
+    final EvaluationVisitor evaluationVisitor = new EvaluationVisitor(functions);
     final NamedConstantChecker namedConstantChecker = new NamedConstantChecker();
     final ReassignmentChecker reassignmentChecker = new ReassignmentChecker();
+    final FunctionBodyChecker functionBodyChecker = new FunctionBodyChecker();
 
     int expressionsEntered = 0;
     int successfullyEvaluated = 0;
@@ -51,7 +47,30 @@ public class Calculator {
         continue;
       }
 
-      if (result.isCommand()) {
+      // Hantera funktionsdefinitioner
+      if (currentFunction != null) {
+        if (result instanceof End) {
+
+          if (functionBodyChecker.check(currentFunction, store)) {
+            functions.put(currentFunction.getName(), currentFunction);
+            System.out.println("Function registered.");
+          } else {
+            System.out.println("Function rejected.");
+          }
+
+          currentFunction = null;
+
+        } else if (result instanceof FunctionDeclaration) {
+          System.out.println("Cannot declare a function inside another function.");
+        } else {
+          currentFunction.getBody().getExpressions().add(result);
+        }
+
+        continue;
+      }
+
+      // Hantera kommandon, men inte End
+      if (result.isCommand() && !(result instanceof End)) {
         if (result == Quit.instance()) {
           System.out.println();
           System.out.println("Goodbye!");
@@ -69,51 +88,69 @@ public class Calculator {
           System.out.println(store);
           System.out.println("");
         }
-      } else {
 
-        expressionsEntered++;
-        Environment backup = new Environment(store);
-        try {
-          if (!namedConstantChecker.check(result) || !reassignmentChecker.check(result)) {
-            continue;
-          }
+        continue;
+      }
 
-          SymbolicExpression ans = evaluationVisitor.evaluate(result, store);
-          Variable v = new Variable("ans");
+      // Starta en ny funktionsdefinition
+      if (result instanceof FunctionDeclaration) {
+        currentFunction = (FunctionDeclaration) result;
+        continue;
+      }
 
-          store.put(v, ans);
-          if (ans.isConstant()) {
-            fullyEvaluated++;
-          }
+      // End får inte användas utanför en funktionsdefinition
+      if (result instanceof End) {
+        System.out.println("Unexpected 'end'.");
+        continue;
+      }
 
-          System.out.println("> Result: " + ans);
-          System.out.println();
-          successfullyEvaluated++;
+      // Utvärdera vanliga uttryck
+      expressionsEntered++;
 
-        } catch (SyntaxErrorException e) {
+      Environment backup = new Environment(store);
 
-          System.out.println("Invalid syntax, try again");
-          store.clear();
-          store.putAll(backup);
-
-        } catch (IllegalExpressionException e) {
-
-          System.out.println("Illegal expression, try again");
-          store.clear();
-          store.putAll(backup);
-
-        } catch (IllegalAssignmentException e) {
-
-          System.out.println(e.getMessage());
-          store.clear();
-          store.putAll(backup);
-
-        } catch (FreeVariableException e) {
-
-          System.out.println(e.getMessage());
-          store.clear();
-          store.putAll(backup);
+      try {
+        if (!namedConstantChecker.check(result) ||
+            !reassignmentChecker.check(result)) {
+          continue;
         }
+
+        SymbolicExpression ans = evaluationVisitor.evaluate(result, store);
+        Variable v = new Variable("ans");
+
+        store.put(v, ans);
+
+        if (ans.isConstant()) {
+          fullyEvaluated++;
+        }
+
+        System.out.println("> Result: " + ans);
+        System.out.println();
+        successfullyEvaluated++;
+
+      } catch (SyntaxErrorException e) {
+
+        System.out.println("Invalid syntax, try again");
+        store.clear();
+        store.putAll(backup);
+
+      } catch (IllegalExpressionException e) {
+
+        System.out.println("Illegal expression, try again");
+        store.clear();
+        store.putAll(backup);
+
+      } catch (IllegalAssignmentException e) {
+
+        System.out.println(e.getMessage());
+        store.clear();
+        store.putAll(backup);
+
+      } catch (FreeVariableException e) {
+
+        System.out.println(e.getMessage());
+        store.clear();
+        store.putAll(backup);
       }
     }
 

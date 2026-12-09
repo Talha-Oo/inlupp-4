@@ -56,4 +56,13 @@ public class ConstantTests {
         Constant constant = new Constant(42.0);
         assertEquals(constant, evaluationVisitor.evaluate(constant, vars));
     }
+
+    @Test
+    void testEquals() {
+        Constant a = new Constant(2.0);
+        Constant b = new Constant(2.0);
+        assertEquals(a, b);
+        assertEquals(a.hashCode(), b.hashCode());
+        assertFalse(b == a);
+    }
 }

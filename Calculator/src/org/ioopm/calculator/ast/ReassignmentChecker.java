@@ -152,4 +152,29 @@ public class ReassignmentChecker implements Visitor {
 
     return null;
   }
+
+  @Override
+  public SymbolicExpression visitSequence(Sequence n) {
+    for (SymbolicExpression expression : n.getExpressions()) {
+        expression.accept(this);
+    }
+
+    return n;
+  }
+
+  @Override
+  public SymbolicExpression visitFunctionDeclaration(FunctionDeclaration n) { 
+    n.getBody().accept(this);
+    return n;
+  }
+
+  @Override
+  public SymbolicExpression visitFunctionCall(FunctionCall n) {
+    return n;
+  }
+
+  @Override
+  public SymbolicExpression visitEnd(End n) {
+    return n;
+  }
 }

@@ -1,7 +1,23 @@
+
 package org.ioopm.calculator.ast;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 public class EvaluationVisitor implements Visitor {
+
   private EnvironmentStack env = null;
+  private final Map<String, FunctionDeclaration> functions;
+
+  public EvaluationVisitor() {
+    this(new HashMap<>());
+  }
+
+  public EvaluationVisitor(Map<String, FunctionDeclaration> functions) {
+    this.functions = functions;
+  }
 
   public SymbolicExpression evaluate(SymbolicExpression topLevel, Environment env) {
     this.env = new EnvironmentStack(env);
@@ -26,12 +42,13 @@ public class EvaluationVisitor implements Visitor {
     SymbolicExpression rhs = n.getRhs();
 
     if (rhs.isNamedConstant()) {
-      throw new IllegalAssignmentException("Error: cannot redefine named constant '" + rhs.toString() + "'");
+      throw new IllegalAssignmentException(
+          "Error: cannot redefine named constant '" + rhs.toString() + "'");
     }
 
     Variable var = (Variable) rhs;
-
     this.env.put(var, lhs);
+
     return lhs;
   }
 
@@ -70,7 +87,6 @@ public class EvaluationVisitor implements Visitor {
 
   @Override
   public SymbolicExpression visitExp(Exp n) {
-
     SymbolicExpression expr = n.getExpr().accept(this);
 
     if (expr.isConstant()) {
@@ -78,7 +94,6 @@ public class EvaluationVisitor implements Visitor {
     } else {
       return new Exp(expr);
     }
-
   }
 
   @Override
@@ -109,7 +124,7 @@ public class EvaluationVisitor implements Visitor {
     SymbolicExpression expr = n.getExpr().accept(this);
 
     if (expr.isConstant()) {
-      return new Constant(-(expr.getValue()));
+      return new Constant(-expr.getValue());
     } else {
       return new Negation(expr);
     }
@@ -146,6 +161,7 @@ public class EvaluationVisitor implements Visitor {
   @Override
   public SymbolicExpression visitVariable(Variable n) {
     SymbolicExpression value = this.env.get(n);
+
     if (value != null) {
       return value;
     }
@@ -169,56 +185,121 @@ public class EvaluationVisitor implements Visitor {
     }
   }
 
-  private boolean performOperation(SymbolicExpression value1, String operator, SymbolicExpression value2) {
+  private boolean performOperation(
+      SymbolicExpression value1,
+      String operator,
+      SymbolicExpression value2) {
     if (operator.equals("<")) {
-
       return value1.getValue() < value2.getValue();
-
     } else if (operator.equals(">")) {
-
       return value1.getValue() > value2.getValue();
-
     } else if (operator.equals("<=")) {
-
       return value1.getValue() <= value2.getValue();
-
     } else if (operator.equals(">=")) {
-
       return value1.getValue() >= value2.getValue();
-
     } else if (operator.equals("==")) {
-
       return value1.getValue() == value2.getValue();
-      
     } else {
-
       throw new IllegalArgumentException("Unknown operator: " + operator);
     }
   }
 
   @Override
   public SymbolicExpression visitConditional(Conditional n) {
-    Variable identifier1 = n.getIdentifier1();
-    Variable identifier2 = n.getIdentifier2();
-    String operator = n.getOperator();
-    Scope trueScope = n.getTrueScope();
-    Scope falseScope = n.getFalseScope();
+    SymbolicExpression identifier1 = n.getIdentifier1();
+    SymbolicExpression identifier2 = n.getIdentifier2();
 
-    SymbolicExpression value1 = visitVariable(identifier1);
-    SymbolicExpression value2 = visitVariable(identifier2);
+    SymbolicExpression value1 = identifier1.accept(this);
+    SymbolicExpression value2 = identifier2.accept(this);
 
     if (!value1.isConstant() || !value2.isConstant()) {
-      throw new FreeVariableException("Error: conditional comparison requires both variables to be defined");
+      throw new FreeVariableException(
+          "Error: conditional comparison requires both values to be defined");
     }
 
-    boolean result = performOperation(value1, operator, value2);
+    boolean result = performOperation(
+        value1,
+        n.getOperator(),
+        value2);
 
-    if(result)
-    {
-      return visitScope(trueScope);
+    if (result) {
+      return visitScope(n.getTrueScope());
     }
 
-    return visitScope(falseScope);
+    return visitScope(n.getFalseScope());
   }
 
+  @Override
+  public SymbolicExpression visitSequence(Sequence n) {
+    SymbolicExpression result = null;
+
+    for (SymbolicExpression expression : n.getExpressions()) {
+      result = expression.accept(this);
+    }
+
+    return result;
+  }
+
+  @Override
+  public SymbolicExpression visitFunctionDeclaration(FunctionDeclaration n) {
+    return n;
+  }
+
+  @Override
+  public SymbolicExpression visitFunctionCall(FunctionCall n) {
+
+    // Find the function
+    FunctionDeclaration function = functions.get(n.getIdentifier());
+
+    if (function == null) {
+      throw new FreeVariableException(
+          "Error: function '" + n.getIdentifier() + "' is not defined");
+    }
+
+    List<String> parameters = function.getParameters();
+    List<SymbolicExpression> arguments = n.getArguments();
+
+    // Check the number of arguments
+    if (arguments.size() < parameters.size()) {
+      throw new FreeVariableException(
+          "Error, function '" + n.getIdentifier()
+              + "' called with too few arguments. Expected "
+              + parameters.size() + ", got " + arguments.size() + ".");
+    } else if (arguments.size() > parameters.size()) {
+      throw new FreeVariableException(
+          "Error, function '" + n.getIdentifier()
+              + "' called with too many arguments. Expected "
+              + parameters.size() + ", got " + arguments.size() + ".");
+    }
+
+    // Evaluate arguments in the current environment
+    List<SymbolicExpression> values = new ArrayList<>();
+
+    for (SymbolicExpression argument : arguments) {
+      values.add(argument.accept(this));
+    }
+
+    // Create a new local environment
+    this.env.pushEnvironment();
+
+    try {
+      // Bind parameters to argument values
+      for (int i = 0; i < parameters.size(); i++) {
+        Variable parameter = new Variable(parameters.get(i));
+        this.env.put(parameter, values.get(i));
+      }
+
+      // Evaluate the function body
+      return function.getBody().accept(this);
+
+    } finally {
+      // Remove the local environment
+      this.env.popEnvironment();
+    }
+  }
+
+  @Override
+  public SymbolicExpression visitEnd(End n) {
+    return n;
+  }
 }

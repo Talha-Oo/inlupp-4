@@ -46,7 +46,7 @@ public class VariableTests {
 
   @Test
   void testVariableEval() {
-    Environment vars = new Environment();z
+    Environment vars = new Environment();
     
     Variable variable = new Variable("x");
     vars.put(variable, new Constant(42.0));
