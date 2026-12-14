@@ -19,6 +19,7 @@ public class EvaluationVisitor implements Visitor {
     this.functions = functions;
   }
 
+  // Scope
   public SymbolicExpression evaluate(SymbolicExpression topLevel, Environment env) {
     this.env = new EnvironmentStack(env);
     return topLevel.accept(this);
@@ -174,6 +175,7 @@ public class EvaluationVisitor implements Visitor {
     return n;
   }
 
+  // Scope
   @Override
   public SymbolicExpression visitScope(Scope n) {
     this.env.pushEnvironment();

@@ -135,6 +135,8 @@ public class ReassignmentChecker implements Visitor {
   public SymbolicExpression visitScope(Scope n) {
     ArrayList<Variable> previousAssignedVars = new ArrayList<>(assignedVars);
 
+    assignedVars.clear();
+    
     try {
       n.getExpression().accept(this);
     } finally {

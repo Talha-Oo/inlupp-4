@@ -300,9 +300,17 @@ public class CalculatorParser {
     }
 
     private SymbolicExpression conditional() throws IOException {
+
+        // this.st.nextToken();
+        
+        // if (this.st.ttype != '(') {
+        //     throw new SyntaxErrorException("Expected '(' after if");
+        // }
+
         SymbolicExpression identifier1 = conditionalOperand();
 
         this.st.nextToken();
+        
 
         String operator;
         if (this.st.ttype == '<' || this.st.ttype == '>') {
@@ -325,6 +333,12 @@ public class CalculatorParser {
         }
 
         SymbolicExpression identifier2 = conditionalOperand();
+
+        // this.st.nextToken();
+
+        // if (this.st.ttype != ')') {
+        //     throw new SyntaxErrorException("Expected ')' after condition");
+        // }
 
         this.st.nextToken();
 
@@ -369,6 +383,8 @@ public class CalculatorParser {
     private SymbolicExpression primary() throws IOException {
         SymbolicExpression result;
 
+        // Scope
+        // Parser check if its a scope
         if (this.st.ttype == '{') {
             this.st.nextToken();
             result = new Scope(assignment());
@@ -376,6 +392,7 @@ public class CalculatorParser {
             if (this.st.nextToken() != '}') {
                 throw new SyntaxErrorException("expected '}'");
             }
+
         } else if (this.st.ttype == '(') {
             this.st.nextToken();
             result = assignment();
@@ -502,3 +519,4 @@ public class CalculatorParser {
         }
     }
 }
+

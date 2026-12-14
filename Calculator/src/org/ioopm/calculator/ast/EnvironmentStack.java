@@ -1,12 +1,13 @@
 
 package org.ioopm.calculator.ast;
 
-import java.util.Deque;
 import java.util.ArrayDeque;
+import java.util.Deque;
 import java.util.Iterator;
 
 public class EnvironmentStack extends Environment {
 
+    // Scope
     private Deque<Environment> environments = new ArrayDeque<>();
 
     /**

@@ -38,6 +38,7 @@ public class Conditional extends SymbolicExpression {
   public Scope getTrueScope() {
     return trueScope;
   }
+  
 
   public Scope getFalseScope() {
     return falseScope;

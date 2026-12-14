@@ -1,6 +1,7 @@
 package org.ioopm.calculator.ast;
 import java.util.List;
 
+// Function
 public class Sequence extends SymbolicExpression {
     private List<SymbolicExpression> expressions;
 

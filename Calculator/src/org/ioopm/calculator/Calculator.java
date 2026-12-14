@@ -33,6 +33,10 @@ public class Calculator {
     while (true) {
       // läser från stdin
       System.out.print("Please enter an expression: ");
+      if (!scanner.hasNextLine()) {
+        break;
+      }
+
       String input = scanner.nextLine();
 
       // skicka till parser och hantera varje case
@@ -110,6 +114,7 @@ public class Calculator {
       Environment backup = new Environment(store);
 
       try {
+        // Checks
         if (!namedConstantChecker.check(result) ||
             !reassignmentChecker.check(result)) {
           continue;

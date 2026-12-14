@@ -2,6 +2,7 @@ package org.ioopm.calculator.ast;
 
 import java.util.List;
 
+// Function
 public class FunctionCall extends SymbolicExpression {
 
     private String identifier;
